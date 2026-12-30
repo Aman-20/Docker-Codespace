@@ -1,18 +1,20 @@
-const dotenv = require("dotenv").config();
+//const dotenv = require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const path = require("path")
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = 3000
 
 
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")))
 
+//const MONGO_URI = process.env.MONGO_URI;
+const MONGO_URI = "mongodb://admin:qwerty@localhost:27017/?authSource=admin";
 
-mongoose.connect(process.env.MONGODB_URI, { dbName: "docker" }).then(() => {
+mongoose.connect(MONGO_URI, { dbName: "docker" }).then(() => {
     console.log("connected to mongoDB..");
 }).catch((err) => {
     console.log("mongodb error", err);
